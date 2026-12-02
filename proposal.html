@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Unlisted: reachable by URL, kept out of search results. -->
+<meta name="robots" content="noindex, nofollow">
+<title>EatOps Proposal Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a product proposal: confident, specific, shown rather than told
+   IDEA   a product tour: the café's own system on real devices, screen by screen
+   PICTURE hero web dashboard flanked by the customer and staff apps; later bands show each app working
+   COLOUR Void black hero and closing bands, Chalk ground, Flame orange as the single accent; customer app in a sample café brand
+   TYPE   Geist 700/800 display and text, Geist Mono for figures
+   LAYOUT bands alternate copy and devices; tablets and browser scroll sideways on a phone, phones snap-scroll */
+:root{color-scheme:light dark;--bg:light-dark(#F5F5F0,#0A0A0A);--ink:light-dark(#0A0A0A,#F5F5F0);--soft:light-dark(#5b5b55,#a6a69f);--line:light-dark(#dcdcd5,#262624);--card:light-dark(#ffffff,#131312);--tint:light-dark(#ecece6,#111110);--flame:#FF4D00;--void:#0A0A0A;--chalk:#F5F5F0;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,72px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,48px);max-width:20ch}
+h3{font-size:19px;letter-spacing:-.02em}
+p{margin:0}
+.mono,.num{font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.tint{background:var(--tint)}
+.dark{background:var(--void);color:var(--chalk)}
+.lead{font-size:18px;max-width:60ch;color:var(--soft);margin-top:18px}
+.dark .lead{color:#a9a9a2}
+.fill{background:color-mix(in srgb,var(--flame) 16%,transparent);border-bottom:1.5px dashed var(--flame);padding:0 .2em;border-radius:3px;white-space:nowrap}
+body.clean .fill{background:none;border:0;padding:0}
+.note{font-size:13px;color:#8a8a84;margin-top:14px}
+nav{position:sticky;top:0;z-index:9;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);color:var(--chalk);border-bottom:1px solid #1e1e1d}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--flame);display:inline-block}
+.links{display:flex;gap:20px;overflow-x:auto;flex:1;font-size:14px}
+.links a{color:inherit;text-decoration:none;opacity:.72;white-space:nowrap;padding:10px 0}
+.links a:hover{opacity:1}
+.toggle{font:600 14px Geist,system-ui,sans-serif;background:#1b1b1a;color:var(--chalk);border:1px solid #333;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;white-space:nowrap}
+.toggle:hover,.toggle:focus-visible{border-color:var(--flame);outline:none}
+.hero{padding-bottom:0;overflow:hidden;background:radial-gradient(900px 420px at 50% 100%,rgba(255,77,0,.22),transparent 70%),var(--void)}
+.hero h1 span.o{color:var(--flame)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:24px;font-size:14px;color:#9d9d96}
+.meta b{color:var(--chalk);font-weight:500}
+.stage{position:relative;max-width:1200px;margin:56px auto 0;padding:0 205px}
+.hp{position:absolute;inset:auto 0 -70px 0;display:flex;justify-content:space-between;pointer-events:none}
+.hp .phone{width:210px;pointer-events:auto}
+/* devices */
+.phone{width:248px;flex:none;aspect-ratio:9/19.3;background:#0d0d0d;border:1px solid #2b2b2a;border-radius:42px;padding:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.scr{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#111;font-size:12.5px;line-height:1.35;position:relative}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 6px;font:600 11.5px Geist,system-ui,sans-serif}
+.sb i{width:70px;height:20px;background:#0d0d0d;border-radius:12px;position:absolute;left:50%;top:9px;transform:translateX(-50%)}
+.ab{padding:6px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.ab b{font-size:17px;letter-spacing:-.03em}
+.body{flex:1;overflow:hidden;padding:0 14px;display:flex;flex-direction:column;gap:9px}
+.tabs{display:flex;justify-content:space-around;padding:9px 6px 16px;border-top:1px solid #eee;font-size:10px;color:#999}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs span.on{color:var(--c,#FF4D00);font-weight:600}
+.tabs svg{width:19px;height:19px}
+.slab{background:#f4f4f1;border-radius:14px;padding:11px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border:1px solid #ececea;border-radius:12px;background:#fff}
+.li small{display:block;color:#888;font-size:11px}
+.pill{font:600 10.5px Geist,system-ui,sans-serif;border-radius:999px;padding:3px 8px;background:#f1f1ee;color:#555;white-space:nowrap}
+.pill.f{background:#FFE6DB;color:#C33A00}.pill.g{background:#DDF3E6;color:#16723D}
+.cta{border-radius:12px;padding:11px;text-align:center;font-weight:600;background:var(--c,#FF4D00);color:#fff}
+.plus{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--c,#111);color:#fff;font-weight:700;flex:none}
+.devscroll{overflow-x:auto;padding:4px 2px 18px;margin:0 -2px}
+.tablet{min-width:680px;background:#0d0d0d;border:1px solid #2b2b2a;border-radius:26px;padding:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.tablet .scr{border-radius:18px;font-size:13px;min-height:380px}
+.win{min-width:760px;background:#fff;color:#111;border-radius:14px;overflow:hidden;border:1px solid #2b2b2a;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);font-size:13px;line-height:1.35}
+.wt{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f1f1ee;border-bottom:1px solid #e4e4e0}
+.wt i{width:11px;height:11px;border-radius:50%;background:#d6d6d1}
+.wt span{margin-left:14px;background:#fff;border:1px solid #e4e4e0;border-radius:7px;padding:3px 12px;font-size:12px;color:#777;flex:1;max-width:320px}
+.dash{display:grid;grid-template-columns:168px minmax(0,1fr)}
+.side{background:#0A0A0A;color:#bbb;padding:16px 12px;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.side b{color:#fff;font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:7px;letter-spacing:-.03em}
+.side b i{width:16px;height:16px;border-radius:5px;background:var(--flame)}
+.side span{padding:7px 9px;border-radius:8px}
+.side span.on{background:#1f1f1e;color:#fff}
+.main{padding:16px 18px;display:flex;flex-direction:column;gap:12px;background:#fafaf8}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h4{margin:0;font-size:17px;letter-spacing:-.03em}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid #ececea;border-radius:12px;padding:11px 12px}
+.kpi small{color:#888;font-size:11.5px}
+.kpi b{display:block;font:600 21px "Geist Mono",monospace;letter-spacing:-.04em;margin:2px 0}
+.up{color:var(--ok);font-size:11.5px}.dn{color:#C33A00;font-size:11.5px}
+.panels{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+.pan{background:#fff;border:1px solid #ececea;border-radius:12px;padding:12px}
+.pan h5{margin:0 0 8px;font-size:12.5px;display:flex;justify-content:space-between}
+.pan h5 span{color:#999;font-weight:400}
+.area{height:120px}
+.area svg{width:100%;height:100%;display:block}
+.axis{display:flex;justify-content:space-between;color:#aaa;font-size:10.5px;margin-top:4px}
+.hb{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:8px;align-items:center;margin:7px 0;font-size:12px}
+.hb div{height:9px;border-radius:5px;background:#eee;overflow:hidden}
+.hb div i{display:block;height:100%;background:#0A0A0A;border-radius:5px}
+.hb div i.f{background:var(--flame)}
+.hb em{font-style:normal;text-align:right;font-family:"Geist Mono";font-size:11.5px}
+.alert{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid #f0f0ec;font-size:12px}
+.alert:first-of-type{border-top:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--flame);margin-top:5px;flex:none}
+.dot.g{background:var(--ok)}.dot.k{background:#111}
+/* sections */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,4vw,64px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+.split.rev .copy{order:2}
+.feat{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.feat li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15.5px}
+.feat li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:6px;background:var(--flame);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.feat b{font-weight:600}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--flame);margin-bottom:14px}
+.phones{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.phones .phone:nth-child(2){transform:translateY(-26px)}
+.devs{display:flex;gap:18px;align-items:flex-end}
+.devs .devscroll{flex:1}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pain h3{font-size:17px;margin-bottom:6px}
+.pain p{color:var(--soft);font-size:15px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,.8fr) 28px minmax(0,1.1fr) 28px minmax(0,1fr);align-items:center;gap:10px;margin-top:44px}
+.st{background:#151514;border:1px solid #2a2a28;border-radius:16px;padding:18px}
+.st.hot{border-color:var(--flame);background:color-mix(in srgb,var(--flame) 12%,#151514)}
+.st b{display:block;font-size:17px;margin-bottom:4px;letter-spacing:-.02em}
+.st p{font-size:14px;color:#a3a39c}
+.arw{height:2px;background:var(--flame);position:relative}
+.arw::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--flame);border-right:0}
+.fan{display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font:600 14.5px Geist,system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--flame);outline-offset:2px}
+.count{margin-top:14px;color:var(--soft);font-size:15px}
+.layer{margin-top:34px}
+.layer h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.layer h3 span{font-weight:400;font-size:14px;letter-spacing:0;color:var(--soft)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:14px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:7px}
+.mod b{font-size:15.5px;letter-spacing:-.01em}
+.mod p{font-size:14.5px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tag.c{background:var(--flame);color:#fff}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:32px;font-size:15.5px;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:15px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:15px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
+td:first-child{font-weight:600;width:18%}
+th.us{color:var(--flame)}
+td.us{font-weight:500}
+tr:last-child td{border-bottom:0}
+ol.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 62px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 14px "Geist Mono",monospace}
+ol.steps b{display:block;margin-bottom:3px}
+ol.steps p{font-size:14.5px;color:var(--soft)}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:36px}
+.ph{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.ph.hot{border:2px solid var(--flame)}
+.ph .wk{font-size:14px;color:var(--soft);margin:4px 0 12px}
+.ph ul{margin:0;padding-left:18px;font-size:14.5px}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;font-size:14.5px}
+.gate{grid-column:2;display:flex;gap:10px;justify-self:end;text-align:right}
+.gate.end{grid-column:4}
+.gate i{width:13px;height:13px;background:var(--flame);transform:rotate(45deg);margin-top:5px;flex:none;order:2}
+.gate span{color:var(--soft);display:block}
+.price{background:var(--flame);color:var(--void)}
+.price .lead{color:#3a1405}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.pkc{background:var(--chalk);color:var(--void);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pkc.d{background:var(--void);color:var(--chalk)}
+.pkc .amt{font:600 24px "Geist Mono",monospace;letter-spacing:-.04em}
+.pkc .amt small{font:400 14px Geist,system-ui,sans-serif;letter-spacing:0;opacity:.7}
+.pkc p{font-size:14.5px;opacity:.82}
+.price .fill{background:rgba(10,10,10,.1);border-color:var(--void)}
+.pkc.d .fill{background:color-mix(in srgb,var(--flame) 25%,transparent);border-color:var(--flame)}
+.terms{margin-top:24px;font-size:15px;max-width:82ch}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}
+.trust b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.02em}
+.trust p{color:var(--soft);font-size:15px}
+.next ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;max-width:640px}
+.next li{display:flex;gap:12px;border-bottom:1px solid #262624;padding-bottom:10px}
+.next li::before{content:"";width:18px;height:18px;border:2px solid var(--flame);border-radius:5px;flex:none;margin-top:4px}
+.contact{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 32px}
+.contact b{color:var(--flame)}
+footer{background:var(--void);color:#7d7d77;font-size:14px;padding:20px max(5vw,16px);border-top:1px solid #1e1e1d}
+@media(max-width:1200px){.stage{padding:0}.hp{position:static;justify-content:center;gap:18px;margin-top:24px}.hero .note{padding-top:24px!important}}
+@media(max-width:1060px){.kgrid{grid-template-columns:minmax(0,1fr)!important}.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev .copy{order:0}.devs{flex-direction:column;align-items:stretch}.devs .phone{align-self:center}}
+@media(max-width:900px){.pk,.pains{grid-template-columns:minmax(0,1fr)}.trust,.road{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.arw{width:2px;height:22px;justify-self:center}.arw::after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--flame);border-bottom:0}.gates{grid-template-columns:minmax(0,1fr)}.gate,.gate.end{grid-column:1;justify-self:start;text-align:left}.gate i{order:0}}
+@media(max-width:600px){.links{display:none}nav .wrap{justify-content:space-between}.phones,.hp{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 34px}.phones .phone,.hp .phone{scroll-snap-align:center;width:236px}.phones .phone:nth-child(2){transform:none}.trust,.road{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 10px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;width:auto;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left;color:var(--soft)}.stack td:first-child{font-size:15px;padding-top:12px}.stack td:first-child::before{content:none}}
+@media(prefers-reduced-motion:no-preference){.stage .win{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.hp .phone{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 7h14M5 12h14M5 17h9"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></symbol>
+</svg>
+
+<nav><div class="wrap">
+<span class="logo"><i></i>EatOps</span>
+<div class="links"><a href="#customer">Customer app</a><a href="#staff">Staff app</a><a href="#kitchen">Kitchen and floor</a><a href="#founder">Founder app</a><a href="#modules">Modules</a><a href="#switch">Switchover</a><a href="#investment">Investment</a></div>
+<button class="toggle" id="clean" aria-pressed="false">Preview client view</button>
+</div></nav>
+
+<header class="band hero dark"><div class="wrap">
+<h1>Your café, run on <span class="o">one system</span> built only for it.</h1>
+<p class="lead">EatOps replaces the patchwork of billing, menu, loyalty, inventory and delivery software at <span class="fill">Your Café</span>. Guests get your loyalty app, your team gets one staff app, and you run every outlet from one app and one dashboard.</p>
+<div class="meta"><span>Prepared for <b><span class="fill">Contact name, Designation</span></b></span><span>Outlets <b><span class="fill">3 outlets</span></b></span><span>By <b>Sarthak, Crestify</b></span><span>Date <b><span class="fill">2 Dec 2026</span></b>, valid 30 days</span></div>
+</div>
+<div class="stage">
+<div class="devscroll" style="padding-bottom:0"><div class="win">
+<div class="wt"><i></i><i></i><i></i><span>app.eatops.co / overview</span></div>
+<div class="dash">
+<div class="side"><b><i></i>EatOps</b><span class="on">Overview</span><span>Sales</span><span>Menu</span><span>Inventory</span><span>Guests</span><span>Staff</span><span>Reports</span><span>Ask AI</span></div>
+<div class="main">
+<div class="top"><h4>All outlets · Today</h4><span class="pill">Live · updated 9:41 pm</span></div>
+<div class="kpis">
+<div class="kpi"><small>Sales</small><b>₹1,48,620</b><span class="up">▲ 12% vs last Wed</span></div>
+<div class="kpi"><small>Orders</small><b>412</b><span class="up">▲ 31 orders</span></div>
+<div class="kpi"><small>Average bill</small><b>₹361</b><span class="up">▲ ₹14</span></div>
+<div class="kpi"><small>Food cost</small><b>29.4%</b><span class="dn">▲ 1.2 pts</span></div>
+</div>
+<div class="panels">
+<div class="pan"><h5>Sales by hour <span>₹ thousand, 8 am to 11 pm</span></h5><div class="area" data-area="4,7,12,10,8,11,15,19,14,11,9,12,18,22,16,8"></div><div class="axis"><span>8 am</span><span>12 pm</span><span>4 pm</span><span>8 pm</span><span>11 pm</span></div></div>
+<div class="pan"><h5>Outlets <span>sales today</span></h5>
+<div class="hb"><span>Main Street</span><div><i class="f" style="width:100%"></i></div><em>₹62,400</em></div>
+<div class="hb"><span>Mall Road</span><div><i style="width:82%"></i></div><em>₹51,180</em></div>
+<div class="hb"><span>Station Road</span><div><i style="width:56%"></i></div><em>₹35,040</em></div>
+<h5 style="margin-top:12px">Needs you</h5>
+<div class="alert"><i class="dot"></i>Wastage 4.8% at Station Road</div>
+<div class="alert"><i class="dot k"></i>Dairy PO awaiting approval, ₹6,400</div>
+</div>
+</div>
+</div></div></div></div>
+<div class="hp">
+<div class="phone"><div class="scr" style="--c:#2E3A87">
+<div class="sb"><span>9:41</span><i></i><span>5G</span></div>
+<div class="ab"><b>Hi Aanya</b><span class="pill">Table 7</span></div>
+<div class="body">
+<div style="background:linear-gradient(135deg,#2E3A87,#4C5BD4);color:#fff;border-radius:16px;padding:13px"><small style="opacity:.75">Gold member</small><div class="mono" style="font-size:26px;font-weight:600">1,240 pts</div><div style="height:5px;background:rgba(255,255,255,.25);border-radius:3px;margin:8px 0 5px"><i style="display:block;width:83%;height:100%;background:#FFB38A;border-radius:3px"></i></div><small style="opacity:.75">260 pts to Platinum</small></div>
+<div class="li"><span>Hazelnut cold brew<small>Your usual · ₹240</small></span><span class="plus">+</span></div>
+<div class="li" style="background:#FFF1E8;border-color:#FFD9C2"><span>2× points till 5 pm<small>Today only</small></span><span class="pill f">Offer</span></div>
+</div>
+<div class="tabs"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-menu"/></svg>Menu</span><span><svg><use href="#i-gift"/></svg>Rewards</span><span><svg><use href="#i-user"/></svg>Me</span></div>
+</div></div>
+<div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><i></i><span>Wi-Fi</span></div>
+<div class="ab"><b>Counter</b><span class="pill g">Shift A</span></div>
+<div class="body">
+<div class="li"><span><b>T4</b> · 3 items<small>Avocado toast, cold brew ×2</small></span><span class="mono pill f">06:12</span></div>
+<div class="li"><span><b>Delivery</b> · 2 items<small>Peri-peri fries ×2</small></span><span class="mono pill">02:40</span></div>
+<div class="li"><span><b>T9</b> · bill asked<small>₹1,180</small></span><span class="pill g">Settle</span></div>
+<div class="li" style="border-color:#FFD9C2"><span>Oat milk<small>below par</small></span><b>2 L</b></div>
+</div>
+<div class="tabs"><span class="on"><svg><use href="#i-menu"/></svg>Orders</span><span><svg><use href="#i-home"/></svg>Tables</span><span><svg><use href="#i-box"/></svg>Stock</span><span><svg><use href="#i-check"/></svg>Tasks</span></div>
+</div></div>
+</div>
+</div>
+<div class="wrap"><p class="note" style="padding-top:80px;padding-bottom:24px">All screens show sample data in a sample café brand. Yours carry your brand and your numbers.</p></div>
+</header>
+
+<section class="band"><div class="wrap">
+<h2>Generic software makes your café work its way</h2>
+<p class="lead">Off-the-shelf restaurant suites are built for every outlet in the country, then charge for each extra capability. <span class="fill">The pain the client told us about</span> is a symptom of that.</p>
+<div class="pains">
+<div class="pain"><h3>Pay-per-feature creep</h3><p>Captain app, kitchen screens, loyalty, campaigns and reconciliation arrive as separate tiers, so the bill climbs past the quote.</p></div>
+<div class="pain"><h3>Data in five places</h3><p>Billing knows the sale, a sheet knows the stock, a tablet knows the delivery order. Someone reconciles it at night.</p></div>
+<div class="pain"><h3>Someone else's brand</h3><p>Guests scan a vendor's menu and join a vendor's loyalty scheme instead of meeting your café.</p></div>
+<div class="pain"><h3>Defaults, not your workflow</h3><p>Your modifiers, roles and service style bend to the software's screens.</p></div>
+<div class="pain"><h3>Permissions that don't fit</h3><p>Admin or staff is not an org chart. A cashier and an outlet manager need different powers.</p></div>
+<div class="pain"><h3>You rent, you never own</h3><p>Stop paying and your history, setup and guest list are locked away.</p></div>
+</div>
+</div></section>
+
+<section class="band tint" id="customer"><div class="wrap split">
+<div class="copy">
+<span class="kicker">Customer app</span>
+<h2>Your loyalty app is the front door</h2>
+<p class="lead">Every guest touchpoint lives in one app with your name on it: rewards, ordering, payments and feedback. Each visit adds to a profile you own.</p>
+<ul class="feat">
+<li><span><b>Points, tiers and wallet</b> designed around your café, not a generic card</span></li>
+<li><span><b>Order and pay at the table</b> from the app or the table QR</span></li>
+<li><span><b>Direct delivery and takeaway</b> with zero commission</span></li>
+<li><span><b>Personal offers</b> from what each guest actually orders</span></li>
+</ul>
+</div>
+<div class="phones">
+<div class="phone"><div class="scr" style="--c:#2E3A87">
+<div class="sb"><span>9:41</span><i></i><span>5G</span></div>
+<div class="ab"><b>Menu</b><span class="pill">Table 7 · Mall Road</span></div>
+<div class="body">
+<div style="display:flex;gap:6px"><span class="pill" style="background:#2E3A87;color:#fff">Coffee</span><span class="pill">Cold</span><span class="pill">Food</span><span class="pill">Sweet</span></div>
+<div class="li"><span>Cappuccino<small>₹180 · oat milk +₹40</small></span><span class="plus">+</span></div>
+<div class="li"><span>Hazelnut cold brew<small>₹240 · bestseller</small></span><span class="plus">2</span></div>
+<div class="li"><span>Flat white<small>₹200</small></span><span class="plus">+</span></div>
+<div class="li"><span>Avocado toast<small>₹320 · veg</small></span><span class="plus">+</span></div>
+<div class="li"><span>Butter croissant<small>₹150 · veg</small></span><span class="plus">+</span></div>
+<div class="cta" style="display:flex;justify-content:space-between;margin-top:auto;margin-bottom:6px"><span>2 items · ₹480</span><span>Place order</span></div>
+</div>
+<div class="tabs" style="--c:#2E3A87"><span><svg><use href="#i-home"/></svg>Home</span><span class="on"><svg><use href="#i-menu"/></svg>Menu</span><span><svg><use href="#i-gift"/></svg>Rewards</span><span><svg><use href="#i-user"/></svg>Me</span></div>
+</div></div>
+<div class="phone"><div class="scr" style="--c:#2E3A87">
+<div class="sb"><span>9:41</span><i></i><span>5G</span></div>
+<div class="ab"><b>Hi Aanya</b><span class="pill">Gold</span></div>
+<div class="body">
+<div style="background:linear-gradient(135deg,#2E3A87,#4C5BD4);color:#fff;border-radius:16px;padding:14px"><small style="opacity:.75">Your points</small><div class="mono" style="font-size:30px;font-weight:600">1,240</div><div style="height:5px;background:rgba(255,255,255,.25);border-radius:3px;margin:8px 0 5px"><i style="display:block;width:83%;height:100%;background:#FFB38A;border-radius:3px"></i></div><small style="opacity:.75">260 pts to Platinum · free drink monthly</small></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="slab"><small style="color:#888">Wallet</small><div class="mono" style="font-size:17px;font-weight:600">₹186</div></div><div class="slab"><small style="color:#888">Visits</small><div class="mono" style="font-size:17px;font-weight:600">23</div></div></div>
+<div class="li"><span>Hazelnut cold brew<small>Your usual · ₹240</small></span><span class="plus">+</span></div>
+<div class="li" style="background:#FFF1E8;border-color:#FFD9C2"><span>2× points till 5 pm<small>Picked for you</small></span><span class="pill f">Offer</span></div>
+<div class="li"><span>Birthday treat<small>Unlocks 17 Sep</small></span><span class="pill">Soon</span></div>
+</div>
+<div class="tabs"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-menu"/></svg>Menu</span><span><svg><use href="#i-gift"/></svg>Rewards</span><span><svg><use href="#i-user"/></svg>Me</span></div>
+</div></div>
+<div class="phone"><div class="scr" style="--c:#2E3A87">
+<div class="sb"><span>9:41</span><i></i><span>5G</span></div>
+<div class="ab"><b>Rewards</b><span class="pill mono">1,240 pts</span></div>
+<div class="body">
+<div class="li"><span>Free cookie<small>300 pts</small></span><span class="pill" style="background:#2E3A87;color:#fff">Redeem</span></div>
+<div class="li"><span>Any cold brew<small>900 pts</small></span><span class="pill" style="background:#2E3A87;color:#fff">Redeem</span></div>
+<div class="li"><span>Brunch for two<small>2,000 pts</small></span><span class="pill">760 to go</span></div>
+<div class="slab"><small style="color:#888">How was today?</small><div style="font-size:20px;letter-spacing:4px;color:#FFB000;margin-top:2px">★★★★★</div><small style="color:#888">Rated 5 by you, Tue</small></div>
+<div class="li"><span>Earned at Main Street<small>Sun · ₹620 bill</small></span><b class="mono" style="color:#16723D">+62</b></div>
+</div>
+<div class="tabs"><span><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-menu"/></svg>Menu</span><span class="on"><svg><use href="#i-gift"/></svg>Rewards</span><span><svg><use href="#i-user"/></svg>Me</span></div>
+</div></div>
+</div>
+</div></section>
+
+<section class="band" id="staff"><div class="wrap">
+<div class="split" style="align-items:end">
+<div class="copy">
+<span class="kicker">Staff app</span>
+<h2>One app for the whole shift</h2>
+<p class="lead">Counter, captains, kitchen and store room use the same app. Each login opens only the screens that role needs.</p>
+</div>
+<ul class="feat" style="margin:0">
+<li><span><b>Billing in three taps</b> with KOTs, split and merge, GST and UPI</span></li>
+<li><span><b>Stock done by staff</b>: counts, receiving and wastage from the phone, approved by managers</span></li>
+<li><span><b>Keeps billing offline</b> and syncs when the line returns</span></li>
+</ul>
+</div>
+<div class="devs" style="margin-top:40px">
+<div class="devscroll"><div class="tablet"><div class="scr" style="flex-direction:row">
+<div style="width:96px;background:#0A0A0A;color:#bbb;padding:16px 8px;display:flex;flex-direction:column;gap:4px;font-size:12px"><b style="color:#fff;padding:0 8px 10px">Menu</b><span style="background:#222;color:#fff;border-radius:8px;padding:8px">Coffee</span><span style="padding:8px">Cold</span><span style="padding:8px">Food</span><span style="padding:8px">Bakery</span><span style="padding:8px">Sweet</span></div>
+<div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;background:#fafaf8">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Coffee</b><span class="pill">Search menu</span></div>
+<div id="posgrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px"></div>
+</div>
+<div style="width:228px;border-left:1px solid #eee;padding:16px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between"><b style="font-size:16px">Table 4</b><span class="pill">3 guests</span></div>
+<div class="li" style="padding:7px 9px"><span>Hazelnut cold brew<small>×2</small></span><b class="mono">480</b></div>
+<div class="li" style="padding:7px 9px"><span>Avocado toast<small>no chilli</small></span><b class="mono">320</b></div>
+<div class="li" style="padding:7px 9px"><span>Butter croissant<small>warm</small></span><b class="mono">150</b></div>
+<div style="margin-top:auto;font-size:12px;color:#666;display:grid;gap:3px"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><span class="mono">950.00</span></div><div style="display:flex;justify-content:space-between"><span>GST 5%</span><span class="mono">47.50</span></div><div style="display:flex;justify-content:space-between;color:#111;font-weight:600;font-size:15px"><span>Total</span><span class="mono">₹997.50</span></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><span class="cta" style="background:#111">Send KOT</span><span class="cta">Pay UPI</span></div>
+</div>
+</div></div></div>
+<div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><i></i><span>Wi-Fi</span></div>
+<div class="ab"><b>Closing count</b><span class="pill">Mall Road</span></div>
+<div class="body">
+<div class="slab"><div style="display:flex;justify-content:space-between"><small>24 of 38 items</small><small class="mono">63%</small></div><div style="height:6px;background:#e4e4df;border-radius:3px;margin-top:6px"><i style="display:block;width:63%;height:100%;background:#FF4D00;border-radius:3px"></i></div></div>
+<div class="li"><span>Full-cream milk<small>System 18 L</small></span><b class="mono">17.5</b></div>
+<div class="li" style="border-color:#FFD9C2"><span>Oat milk<small>Below par of 6 L</small></span><b class="mono">2.0</b></div>
+<div class="li"><span>Coffee beans<small>System 4.2 kg</small></span><b class="mono">4.0</b></div>
+<div class="li"><span>Croissants<small>2 logged as wastage</small></span><b class="mono">10</b></div>
+<div class="cta" style="margin-top:auto;margin-bottom:6px">Send for approval</div>
+</div>
+<div class="tabs"><span><svg><use href="#i-menu"/></svg>Orders</span><span><svg><use href="#i-home"/></svg>Tables</span><span class="on"><svg><use href="#i-box"/></svg>Stock</span><span><svg><use href="#i-check"/></svg>Tasks</span></div>
+</div></div>
+</div>
+</div></section>
+
+<section class="band tint" id="kitchen"><div class="wrap">
+<span class="kicker">Kitchen display and floor</span>
+<h2>The kitchen and the floor see the same order at the same time</h2>
+<p class="lead">Orders from every channel land on the right station with a timer. Your actual floor plan shows who's seated, who's waiting and who's asked for the bill.</p>
+<div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:40px" class="kgrid">
+<div class="devscroll"><div class="tablet" style="min-width:600px"><div class="scr" style="background:#0f0f0e;color:#eee;padding:14px;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Hot kitchen</b><span style="font-size:12px;color:#999">7 open · avg 4:10</span></div>
+<div id="kds" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1"></div>
+</div></div></div>
+<div class="devscroll"><div class="tablet" style="min-width:470px"><div class="scr" style="padding:14px;gap:10px;background:#fafaf8">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Floor · Mall Road</b><span style="display:flex;gap:6px"><span class="pill">Free</span><span class="pill g">Seated</span><span class="pill f">Bill</span></span></div>
+<div id="floor" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1"></div>
+</div></div></div>
+</div>
+</div></section>
+
+<section class="band" id="founder"><div class="wrap split rev">
+<div class="phones">
+<div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><i></i><span>5G</span></div>
+<div class="ab"><b>Today</b><span class="pill">All outlets</span></div>
+<div class="body">
+<div><small style="color:#888">Sales</small><div class="mono" style="font-size:28px;font-weight:600;letter-spacing:-.05em">₹1,48,620</div><span class="up">▲ 12% vs last Wednesday</span></div>
+<div class="area" data-area="4,7,12,10,8,11,15,19,14,11,9,12,18,22,16,8" style="height:70px"></div>
+<div class="li"><span>Main Street<small>162 orders</small></span><b class="mono">₹62,400</b></div>
+<div class="li"><span>Mall Road<small>141 orders</small></span><b class="mono">₹51,180</b></div>
+<div class="li"><span>Station Road<small>109 orders</small></span><b class="mono">₹35,040</b></div>
+</div>
+<div class="tabs"><span class="on"><svg><use href="#i-chart"/></svg>Today</span><span><svg><use href="#i-check"/></svg>Approve</span><span><svg><use href="#i-spark"/></svg>Ask</span><span><svg><use href="#i-user"/></svg>Team</span></div>
+</div></div>
+<div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><i></i><span>5G</span></div>
+<div class="ab"><b>Approvals</b><span class="pill f">3 waiting</span></div>
+<div class="body">
+<div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><span><b>Purchase order · Dairy</b><small>Mall Road · Fresh Farms · ₹6,400</small></span><span style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><span class="cta" style="padding:7px;background:#111">Approve</span><span class="cta" style="padding:7px;background:#f1f1ee;color:#111">Decline</span></span></div>
+<div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><span><b>Stock variance</b><small>Mall Road · milk short by 0.5 L</small></span><span style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><span class="cta" style="padding:7px;background:#111">Accept</span><span class="cta" style="padding:7px;background:#f1f1ee;color:#111">Recount</span></span></div>
+<div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><span><b>Void request · T9</b><small>Cashier Rohit · ₹220 · wrong item</small></span><span style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><span class="cta" style="padding:7px;background:#111">Allow</span><span class="cta" style="padding:7px;background:#f1f1ee;color:#111">Deny</span></span></div>
+</div>
+<div class="tabs"><span><svg><use href="#i-chart"/></svg>Today</span><span class="on"><svg><use href="#i-check"/></svg>Approve</span><span><svg><use href="#i-spark"/></svg>Ask</span><span><svg><use href="#i-user"/></svg>Team</span></div>
+</div></div>
+<div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><i></i><span>5G</span></div>
+<div class="ab"><b>Ask EatOps</b><span class="pill">AI</span></div>
+<div class="body">
+<div style="align-self:flex-end;background:#111;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 11px;max-width:85%">Which items lost margin this month?</div>
+<div style="background:#f4f4f1;border-radius:14px 14px 14px 4px;padding:10px 11px;max-width:92%">Avocado toast fell from 64% to 57% margin as avocado cost rose 22%. Peri-peri fries and cold brew held steady.<div class="hb" style="grid-template-columns:58px minmax(0,1fr) 30px;margin-top:8px"><span>Toast</span><div><i class="f" style="width:57%"></i></div><em>57%</em></div><div class="hb" style="grid-template-columns:58px minmax(0,1fr) 30px"><span>Brew</span><div><i style="width:71%"></i></div><em>71%</em></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="pill">Raise toast to ₹340?</span><span class="pill">Compare vendors</span></div>
+<div class="slab" style="margin-top:auto;margin-bottom:6px;color:#999">Ask about sales, stock or guests…</div>
+</div>
+<div class="tabs"><span><svg><use href="#i-chart"/></svg>Today</span><span><svg><use href="#i-check"/></svg>Approve</span><span class="on"><svg><use href="#i-spark"/></svg>Ask</span><span><svg><use href="#i-user"/></svg>Team</span></div>
+</div></div>
+</div>
+<div class="copy">
+<span class="kicker">Founder and manager app</span>
+<h2>Run every outlet from your phone</h2>
+<p class="lead">Live numbers, the decisions that need you, and answers about your own business in plain words. The same data opens as a full dashboard on a laptop.</p>
+<ul class="feat">
+<li><span><b>Live sales and alerts</b> across every outlet</span></li>
+<li><span><b>Approvals</b> for purchases, stock variances, voids and discounts</span></li>
+<li><span><b>Menu, prices and offers</b> pushed to chosen outlets instantly</span></li>
+<li><span><b>An AI assistant</b> on your sales, margins, stock and guests</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band dark" id="flow"><div class="wrap">
+<h2>One order updates kitchen, stock, guest and reports at once</h2>
+<p class="lead">In EatOps a sale is never just a bill. Nothing is typed twice and nothing is reconciled at night.</p>
+<div class="flow">
+<div class="st"><b>Any channel</b><p>Customer app, table QR, captain, counter, kiosk or delivery platform</p></div>
+<div class="arw"></div>
+<div class="st hot"><b>Billing</b><p>One record for every order</p></div>
+<div class="arw"></div>
+<div class="fan"><div class="st"><b>Kitchen</b><p>Routed to each station</p></div><div class="st"><b>Stock</b><p>Deducted by recipe; low stock raises a PO</p></div><div class="st"><b>Guest profile</b><p>Points, favourites, next offer</p></div></div>
+<div class="arw"></div>
+<div class="st"><b>Your dashboard</b><p>Live sales, margins and alerts, plus the AI assistant</p></div>
+</div>
+</div></section>
+
+<section class="band" id="modules"><div class="wrap">
+<h2>32 modules, switched on to fit your café</h2>
+<p class="lead">Everything from the QR on the table to the stock in the store room. Choose an app to see what lives in it.</p>
+<div class="chips" role="group" aria-label="Filter modules by app">
+<button class="chip" data-f="all" aria-pressed="true">All modules</button>
+<button class="chip" data-f="c" aria-pressed="false">Customer app</button>
+<button class="chip" data-f="s" aria-pressed="false">Staff app</button>
+<button class="chip" data-f="m" aria-pressed="false">Founder and manager app</button>
+<button class="chip" data-f="w" aria-pressed="false">Counter screen and web</button>
+</div>
+<p class="count" id="count"></p>
+<div id="mods"></div>
+</div></section>
+
+<section class="band tint" id="compare"><div class="wrap">
+<h2>Built for an average restaurant, or built for yours</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Typical off-the-shelf stack</th><th class="us">EatOps</th></tr></thead>
+<tbody>
+<tr><td>Built for</td><td>Every restaurant type at once</td><td class="us">Your menu, roles and service style</td></tr>
+<tr><td>Pricing</td><td>Base plan plus paid tiers and add-ons, per outlet</td><td class="us">One build fee, one yearly plan</td></tr>
+<tr><td>Guest screens</td><td>Vendor-branded menu, loyalty and ordering</td><td class="us">Your brand everywhere, no vendor logo</td></tr>
+<tr><td>Data</td><td>Split across billing, stock, loyalty and delivery tablets</td><td class="us">One database: sale, stock, guest and staff linked</td></tr>
+<tr><td>Permissions</td><td>Admin or staff, a few toggles</td><td class="us">Brand, outlet, department and role, from your org chart</td></tr>
+<tr><td>Changes</td><td>A feature request queue</td><td class="us">Built by the studio that built your system</td></tr>
+<tr><td>Online orders</td><td>Commission apps or the vendor's site</td><td class="us">Your own app and website, zero commission</td></tr>
+<tr><td>Ownership</td><td>Rented; history locked if you leave</td><td class="us">Your data, exportable anytime</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="switch"><div class="wrap">
+<h2>Switching over without a day of downtime</h2>
+<p class="lead">You keep trading on your current software until EatOps is proven in your outlet. Cut-over happens on your quietest day, with us on the floor.</p>
+<ol class="steps">
+<li><b>Map the café</b><p>Menu, recipes, floor layout, roles, approvals and routines, with owners, managers and kitchen.</p></li>
+<li><b>Move your data</b><p>Menu, prices, taxes, recipes, stock, vendors and guest list. Loyalty balances carry over.</p></li>
+<li><b>Configure and brand</b><p>Your workflows, permissions and brand. You approve every guest-facing screen.</p></li>
+<li><b>Parallel run</b><p>Beside the old system at <span class="fill">Pilot outlet</span> for <span class="fill">3 to 7 days</span>, matched bill for bill.</p></li>
+<li><b>Train the team</b><p>Short sessions by role: counter, captains, kitchen, store and managers.</p></li>
+<li><b>Go live, switch off</b><p>We're on site on go-live day. Old subscriptions end once you're confident.</p></li>
+<li><b>Roll out</b><p>Each further outlet repeats steps 3 to 6 in <span class="fill">2 to 3 days</span>.</p></li>
+</ol>
+<p class="lead" style="margin-top:22px">Runs on standard Android tablets and phones, thermal printers and kitchen screens. We reuse your compatible hardware.</p>
+</div></section>
+
+<section class="band tint" id="roadmap"><div class="wrap">
+<h2>Trading on EatOps at your pilot outlet within <span class="fill">5 weeks</span></h2>
+<div class="road">
+<div class="ph"><h3>Discovery</h3><p class="wk"><span class="fill">Week 1</span></p><ul><li>Map menu, recipes, roles, floor</li><li>Import your data</li><li>Brand every screen</li></ul></div>
+<div class="ph hot"><h3>Core operations</h3><p class="wk"><span class="fill">Weeks 2 to 5</span></p><ul><li>QR menu and billing</li><li>Tables and kitchen display</li><li>Recipes and inventory</li><li>Parallel run at pilot</li></ul></div>
+<div class="ph"><h3>Guests and growth</h3><p class="wk"><span class="fill">Weeks 6 to 9</span></p><ul><li>Customer app: loyalty, wallet</li><li>Campaigns and offers</li><li>Direct ordering, delivery hub</li></ul></div>
+<div class="ph"><h3>Group control</h3><p class="wk"><span class="fill">Weeks 10 to 13</span></p><ul><li>Staff access and shifts</li><li>Purchase, central kitchen, assets</li><li>Multi-outlet and AI assistant</li></ul></div>
+</div>
+<div class="gates"><div class="gate"><i></i><div><b>Pilot outlet live</b><span>bills match the old system</span></div></div><div class="gate end"><i></i><div><b>All outlets live</b><span>old software switched off</span></div></div></div>
+</div></section>
+
+<section class="band price" id="investment"><div class="wrap">
+<h2>One build fee, one yearly plan, no add-on meter</h2>
+<p class="lead">No per-feature add-ons and no per-terminal fees. Pick the package that fits today and switch on more as you grow.</p>
+<div class="pk">
+<div class="pkc"><h3>Essentials</h3><p>QR menu, billing, tables, kitchen display, recipes and costing, inventory, reports, founder app</p><div class="amt"><span class="fill">₹50,000</span> <small>one-time</small></div><div class="amt"><span class="fill">₹8,000</span> <small>per outlet, yearly</small></div></div>
+<div class="pkc d"><h3>Growth</h3><p>Essentials plus the customer loyalty app, captain ordering, direct ordering, delivery hub, guest CRM, campaigns, offers and feedback</p><div class="amt"><span class="fill">₹80,000</span> <small>one-time</small></div><div class="amt"><span class="fill">₹10,000</span> <small>per outlet, yearly</small></div></div>
+<div class="pkc"><h3>Group</h3><p>Growth plus staff access, shifts, checklists, team chat, purchase, central kitchen, assets, multi-outlet control, AI assistant</p><div class="amt"><span class="fill">₹1,00,000</span> <small>one-time</small></div><div class="amt"><span class="fill">₹12,000</span> <small>per outlet, yearly</small></div></div>
+</div>
+<p class="terms">Recommended for <span class="fill">Your Café</span>: <b><span class="fill">Growth, 3 outlets</span></b>. Migration, training and go-live support included. Amounts exclude 18% GST. Each additional outlet: <span class="fill">₹25,000</span> setup plus the yearly plan. Payment: 40% to start, 40% at pilot go-live, 20% on final rollout. The yearly plan covers hosting, backups, support, updates and <span class="fill">X hours</span> of changes a year, billed in advance from go-live. WhatsApp and SMS messages billed at actuals.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Yours to run, yours to keep</h2>
+<div class="trust">
+<div><b>A named team</b><p>WhatsApp support <span class="fill">10 am to 11 pm</span>, every day. Billing-down issues answered within <span class="fill">30 minutes</span>.</p></div>
+<div><b>Your data</b><p>Sales, guests, stock and staff records belong to you. Export anytime; never used for other brands.</p></div>
+<div><b>Always billing</b><p>Cloud-hosted with daily backups. Billing keeps working offline and syncs later.</p></div>
+<div><b>Every action logged</b><p>Role-based logins. Voids, discounts and refunds recorded with who and when.</p></div>
+</div>
+</div></section>
+
+<section class="band dark next"><div class="wrap">
+<h2>Next steps</h2>
+<ul>
+<li>Confirm the package and modules</li>
+<li>Sign the agreement and release the first payment</li>
+<li>Book the café mapping session with owners, managers and kitchen leads</li>
+<li>Share your menu, recipes, stock sheet and guest list</li>
+<li>Pick the pilot outlet and go-live date</li>
+</ul>
+<div class="contact"><span><b>Sarthak</b>, Founder, Crestify</span><span><span class="fill">+91 phone</span></span><span><span class="fill">email@crestify.co</span></span><span>crestify.co</span></div>
+</div></section>
+<footer>EatOps is built by Crestify, Kanpur.</footer>
+
+<script>
+{
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* area charts */
+document.querySelectorAll('[data-area]').forEach((el,k)=>{const v=el.dataset.area.split(',').map(Number),mx=Math.max(...v)*1.1,n=v.length-1;const pts=v.map((y,i)=>`${(i/n*100).toFixed(2)},${(100-y/mx*100).toFixed(2)}`);el.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF4D00" stop-opacity=".28"/><stop offset="1" stop-color="#FF4D00" stop-opacity="0"/></linearGradient></defs><path d="M0,100 L${pts.join(' L')} L100,100Z" fill="url(#g${k})"/><polyline points="${pts.join(' ')}" fill="none" stroke="#FF4D00" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`});
+/* POS grid */
+const pos=[['Cappuccino',180],['Flat white',200],['Hazelnut cold brew',240,2],['Americano',160],['Mocha',230],['Iced latte',220],['Cortado',190],['Pour over',260],['Hot chocolate',210]];
+document.getElementById('posgrid').innerHTML=pos.map(([n,p,q])=>`<div style="background:#fff;border:1px solid ${q?'#FF4D00':'#ececea'};border-radius:12px;padding:12px 11px;min-height:70px;display:flex;flex-direction:column;justify-content:space-between;position:relative"><b style="font-size:13px;font-weight:600">${esc(n)}</b><span class="mono" style="color:#777">₹${p}</span>${q?`<span style="position:absolute;top:8px;right:8px;background:#FF4D00;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px">${q}</span>`:''}</div>`).join('');
+/* KDS */
+const kds=[['#A142','Table 4','06:12',1,['1 × Avocado toast','no chilli','1 × Butter croissant','warm']],['#A143','Delivery','03:40',0,['2 × Peri-peri fries','extra dip']],['#A144','Table 9','01:05',0,['1 × Club sandwich','1 × Greek salad','no olives']]];
+document.getElementById('kds').innerHTML=kds.map(([id,src,t,late,items])=>`<div style="background:#1a1a19;border:1px solid ${late?'#FF4D00':'#2a2a28'};border-radius:12px;display:flex;flex-direction:column;overflow:hidden"><div style="display:flex;justify-content:space-between;padding:9px 11px;background:${late?'#FF4D00':'#222'};color:${late?'#111':'#eee'};font-weight:600"><span>${id} · ${src}</span><span class="mono">${t}</span></div><div style="padding:10px 11px;display:flex;flex-direction:column;gap:5px;flex:1">${items.map(x=>/^\d/.test(x)?`<span style="font-weight:600">${esc(x)}</span>`:`<span style="color:#FF8A4C;font-size:12px;margin:-4px 0 0 14px">${esc(x)}</span>`).join('')}</div><div style="margin:10px;border-radius:9px;padding:8px;text-align:center;font-weight:600;background:#2a2a28">Mark ready</div></div>`).join('');
+/* Floor */
+const fl=[['T1',0],['T2',1,'2 · 18m'],['T3',0],['T4',1,'3 · 24m'],['T5',2,'4 · 51m'],['T6',0],['T7',1,'2 · 09m'],['T8',0],['T9',2,'2 · 46m'],['T10',1,'6 · 32m'],['T11',0],['T12',1,'4 · 12m']];
+const fc=[['#fff','#e4e4df','#999'],['#DDF3E6','#9fd8b5','#16723D'],['#FFE6DB','#FF9C70','#C33A00']];
+document.getElementById('floor').innerHTML=fl.map(([n,s,d])=>`<div style="background:${fc[s][0]};border:1.5px solid ${fc[s][1]};border-radius:${['T5','T10'].includes(n)?'14px':'50%'};aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><b style="font-size:14px">${n}</b><small style="font-size:10.5px;color:${fc[s][2]}">${d||'free'}</small></div>`).join('');
+/* modules */
+const A={c:'Customer app',s:'Staff app',m:'Founder and manager app',w:'Counter screen and web'};
+const L=[
+['Guest experience','what your guests touch',[['Loyalty, wallet and memberships','c','The heart of the customer app: points, tiers, prepaid wallet, gift cards and memberships in your identity.'],['QR digital menu','c','Your branded menu on every table: photos, live availability, veg and allergen tags, several languages.'],['Scan, order and pay','c','Guests order and pay from their phone; orders land straight in the kitchen.'],['Direct ordering','cw','Delivery and takeaway on your own app and website, zero commission.'],['Self-ordering kiosk','w','Touchscreen ordering for counter service with UPI, card or pay at counter.'],['Reservations and waitlist','cs','Bookings and walk-in queue with a table-ready alert to the guest.'],['Call a server','cs','Guests ask for water, the bill or help; the nearest captain is pinged.'],['Feedback and reviews','c','Post-visit feedback; happy guests go to Google, unhappy ones reach the manager first.']]],
+['Front of house','the counter and the floor',[['Billing and POS','s','Fast billing, KOTs, split and merge, discounts, GST and e-invoices. Keeps billing offline.'],['Tables and floor','s','A live map of your real layout: status, covers, time seated, merge and transfer.'],['Captain ordering','s','Table-side orders on a phone with modifiers, courses and upsell prompts.'],['Delivery platform hub','s','Every delivery app on one screen, auto-accept, menu on and off synced, payouts reconciled.'],['Payments and cash','sm','UPI, cards and wallets reconciled; cash denominations and day-end tally by biller.'],['Token and pickup display','w','Token numbers and an order-ready screen for takeaway.']]],
+['Kitchen','from ticket to pass',[['Kitchen display','s','Orders routed by station with prep timers and delayed-order flags. No paper KOTs.'],['Recipes and food cost','m','Recipes and sub-recipes, so every dish has a cost per plate and a margin.']]],
+['Stock and supply','done by staff, approved by managers',[['Inventory','sm','Staff count, receive and log wastage on their phones; every sale deducts stock by recipe.'],['Purchase and vendors','sm','Staff raise requests, managers approve POs; goods received, vendor bills, price history.'],['Central kitchen and transfers','sm','Base-kitchen production and outlet transfers with indents and approvals.'],['Assets and maintenance','sm','Every machine tracked by outlet; breakdowns logged, services scheduled.']]],
+['Guests and growth','bringing them back',[['Guest CRM','m','One profile per guest across dine-in, app, web and delivery: visits, spend, favourites.'],['Campaigns','mc','WhatsApp, SMS and app messages: birthdays, win-backs and launches, to the right segment.'],['Offers engine','mc','Happy hours, combos, coupons and bank offers by time, outlet, item or tier.']]],
+['Team and control','who can do what',[['Staff and access','m','Permissions from your org chart by brand, outlet, department and role. Sensitive actions logged.'],['Attendance and shifts','s','Clock-in, rosters, leave and overtime, exported for payroll.'],['Checklists','s','Opening, closing and hygiene checklists with photo proof and sign-off.'],['Team chat','sm','Secure chat by outlet and department with shift handovers.']]],
+['Insight and head office','seeing the whole business',[['Owner dashboard','m','Live sales, covers, top items and alerts for every outlet.'],['Reports','mw','Sales, items, staff, tax, food cost and wastage, scheduled to your inbox.'],['AI assistant','m','Ask about your own data in plain words, plus demand and reorder forecasts.'],['Multi-outlet control','m','Push menu and price changes to chosen outlets; compare outlets side by side.'],['Accounting export','w','Clean exports for your accountant and GST-ready summaries.']]]];
+const box=document.getElementById('mods'),cnt=document.getElementById('count');
+const render=f=>{let n=0;box.innerHTML=L.map(([t,sub,ms])=>{const v=ms.filter(m=>f==='all'||m[1].includes(f));n+=v.length;if(!v.length)return '';return `<div class="layer"><h3>${esc(t)} <span>${esc(sub)}</span></h3><div class="mods">${v.map(m=>`<div class="mod"><b>${esc(m[0])}</b><p>${esc(m[2])}</p><div class="tags">${[...m[1]].map(k=>`<span class="tag ${k==='c'?'c':''}">${A[k]}</span>`).join('')}</div></div>`).join('')}</div></div>`}).join('');cnt.textContent=f==='all'?`All ${n} modules`:`${n} modules in the ${A[f]}`};
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
+render('all');
+const t=document.getElementById('clean');
+t.addEventListener('click',()=>{const on=document.body.classList.toggle('clean');t.setAttribute('aria-pressed',on);t.textContent=on?'Show fill-in fields':'Preview client view'});
+}
+</script>
+</body>
+</html>
