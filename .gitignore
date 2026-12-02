@@ -1,1 +1,5 @@
 .vercel
+
+# Filled client proposals — named clients and quoted prices.
+# The repo is public; these deploy to Vercel but stay out of git.
+proposal-*.html
